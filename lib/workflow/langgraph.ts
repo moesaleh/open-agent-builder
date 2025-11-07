@@ -21,6 +21,7 @@ import { executeToolsNode } from './executors/tools';
 import { executeHTTPNode } from './executors/http';
 import { executeExtractNode } from './executors/extract';
 import { executeArcadeNode } from './executors/arcade';
+import { executeDevinNode } from './executors/devin';
 import { createOrUpdateArcadeAuthRecord } from '../arcade/auth-store';
 
 interface ArcadePendingResponse {
@@ -1052,6 +1053,9 @@ export class LangGraphExecutor {
       case 'http':
       case 'http-request':
         return await executeHTTPNode(node, state);
+
+      case 'devin':
+        return await executeDevinNode(node, state, this.apiKeys);
 
       case 'note':
         return { message: 'Note node (visual only)' };

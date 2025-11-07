@@ -65,6 +65,17 @@ export interface NodeData {
   // Note node data
   noteText?: string;
 
+  // Devin AI node data
+  devinAction?: string; // 'create_session' | 'send_message' | 'get_session_details'
+  devinApiKey?: string;
+  devinPrompt?: string;
+  devinSnapshotId?: string;
+  devinPlaybookId?: string;
+  devinUnlisted?: boolean;
+  devinIdempotent?: boolean;
+  devinSessionId?: string;
+  devinMessage?: string;
+
   // Additional node data properties
   transformType?: string;
   mcpTool?: string;

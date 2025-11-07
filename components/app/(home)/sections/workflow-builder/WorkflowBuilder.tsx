@@ -47,6 +47,7 @@ import ToolsNodePanel from "./ToolsNodePanel";
 import NoteNodePanel from "./NoteNodePanel";
 import HTTPNodePanel from "./HTTPNodePanel";
 import ExtractNodePanel from "./ExtractNodePanel";
+import DevinPanel from "./DevinPanel";
 import StartNodePanel from "./StartNodePanel";
 import WorkflowNameEditor from "./WorkflowNameEditor";
 import SettingsPanel from "./SettingsPanelSimple";
@@ -125,6 +126,7 @@ const nodeCategories = [
     category: "Tools",
     nodes: [
       { type: "mcp", label: "MCP", color: "bg-[#FFEFA4] dark:bg-[#FFDD40]", icon: Plug },
+      { type: "devin", label: "Devin AI", color: "bg-[#A78BFA] dark:bg-[#8B5CF6]", icon: Bot },
     ],
   },
   {
@@ -1740,6 +1742,14 @@ function WorkflowBuilderInner({ onBack, initialWorkflowId, initialTemplateId }: 
           />
         ) : (selectedNode?.data as any)?.nodeType === 'http' ? (
           <HTTPNodePanel
+            node={selectedNode}
+            nodes={nodes}
+            onClose={() => setSelectedNode(null)}
+            onDelete={handleDeleteNode}
+            onUpdate={handleUpdateNodeData}
+          />
+        ) : (selectedNode?.data as any)?.nodeType === 'devin' ? (
+          <DevinPanel
             node={selectedNode}
             nodes={nodes}
             onClose={() => setSelectedNode(null)}

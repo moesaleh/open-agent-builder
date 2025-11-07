@@ -397,6 +397,7 @@ export const nodeTypes = {
   logic: CustomNode,
   data: CustomNode,
   http: CustomNode,
+  devin: CustomNode,
   transform: CustomNode,
   'if-else': CustomNode,
   'while': CustomNode,
