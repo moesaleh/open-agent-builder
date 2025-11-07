@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import type { Node } from "@xyflow/react";
 import { X, Info } from "lucide-react";
+import VariableReferencePicker from "./VariableReferencePicker";
 
 interface DevinPanelProps {
   node: Node | null;
@@ -156,9 +157,16 @@ export default function DevinPanel({
             {action === 'create_session' && (
               <>
                 <div>
-                  <label className="block text-label-small text-black-alpha-48 mb-8">
-                    Prompt *
-                  </label>
+                  <div className="flex items-center justify-between mb-8">
+                    <label className="block text-label-small text-black-alpha-48">
+                      Prompt *
+                    </label>
+                    <VariableReferencePicker
+                      nodes={nodes || []}
+                      currentNodeId={node?.id || ""}
+                      onSelect={(ref) => setPrompt(prompt + ` {{${ref}}}`)}
+                    />
+                  </div>
                   <textarea
                     value={prompt}
                     onChange={(e) => setPrompt(e.target.value)}
@@ -172,9 +180,16 @@ export default function DevinPanel({
                 </div>
 
                 <div>
-                  <label className="block text-label-small text-black-alpha-48 mb-8">
-                    Snapshot ID (Optional)
-                  </label>
+                  <div className="flex items-center justify-between mb-8">
+                    <label className="block text-label-small text-black-alpha-48">
+                      Snapshot ID (Optional)
+                    </label>
+                    <VariableReferencePicker
+                      nodes={nodes || []}
+                      currentNodeId={node?.id || ""}
+                      onSelect={(ref) => setSnapshotId(snapshotId + `{{${ref}}}`)}
+                    />
+                  </div>
                   <input
                     value={snapshotId}
                     onChange={(e) => setSnapshotId(e.target.value)}
@@ -187,9 +202,16 @@ export default function DevinPanel({
                 </div>
 
                 <div>
-                  <label className="block text-label-small text-black-alpha-48 mb-8">
-                    Playbook ID (Optional)
-                  </label>
+                  <div className="flex items-center justify-between mb-8">
+                    <label className="block text-label-small text-black-alpha-48">
+                      Playbook ID (Optional)
+                    </label>
+                    <VariableReferencePicker
+                      nodes={nodes || []}
+                      currentNodeId={node?.id || ""}
+                      onSelect={(ref) => setPlaybookId(playbookId + `{{${ref}}}`)}
+                    />
+                  </div>
                   <input
                     value={playbookId}
                     onChange={(e) => setPlaybookId(e.target.value)}
@@ -239,9 +261,16 @@ export default function DevinPanel({
             {action === 'send_message' && (
               <>
                 <div>
-                  <label className="block text-label-small text-black-alpha-48 mb-8">
-                    Session ID *
-                  </label>
+                  <div className="flex items-center justify-between mb-8">
+                    <label className="block text-label-small text-black-alpha-48">
+                      Session ID *
+                    </label>
+                    <VariableReferencePicker
+                      nodes={nodes || []}
+                      currentNodeId={node?.id || ""}
+                      onSelect={(ref) => setSessionId(sessionId + `{{${ref}}}`)}
+                    />
+                  </div>
                   <input
                     value={sessionId}
                     onChange={(e) => setSessionId(e.target.value)}
@@ -254,9 +283,16 @@ export default function DevinPanel({
                 </div>
 
                 <div>
-                  <label className="block text-label-small text-black-alpha-48 mb-8">
-                    Message *
-                  </label>
+                  <div className="flex items-center justify-between mb-8">
+                    <label className="block text-label-small text-black-alpha-48">
+                      Message *
+                    </label>
+                    <VariableReferencePicker
+                      nodes={nodes || []}
+                      currentNodeId={node?.id || ""}
+                      onSelect={(ref) => setMessage(message + ` {{${ref}}}`)}
+                    />
+                  </div>
                   <textarea
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
@@ -274,9 +310,16 @@ export default function DevinPanel({
             {/* Get Session Details Fields */}
             {action === 'get_session_details' && (
               <div>
-                <label className="block text-label-small text-black-alpha-48 mb-8">
-                  Session ID *
-                </label>
+                <div className="flex items-center justify-between mb-8">
+                  <label className="block text-label-small text-black-alpha-48">
+                    Session ID *
+                  </label>
+                  <VariableReferencePicker
+                    nodes={nodes || []}
+                    currentNodeId={node?.id || ""}
+                    onSelect={(ref) => setSessionId(sessionId + `{{${ref}}}`)}
+                  />
+                </div>
                 <input
                   value={sessionId}
                   onChange={(e) => setSessionId(e.target.value)}
@@ -298,6 +341,85 @@ export default function DevinPanel({
               <p className="text-body-small text-black-alpha-48">
                 Common variables: <code className="px-4 py-2 bg-accent-white rounded-4">{'{{lastOutput}}'}</code>, <code className="px-4 py-2 bg-accent-white rounded-4">{'{{devinSessionId}}'}</code>, <code className="px-4 py-2 bg-accent-white rounded-4">{'{{input}}'}</code>
               </p>
+            </div>
+
+            {/* Output Variables */}
+            <div className="p-16 bg-blue-50 rounded-8 border border-blue-200">
+              <h4 className="text-label-small text-blue-800 mb-12">📤 Output Variables</h4>
+              <p className="text-body-small text-blue-700 mb-12">
+                After this node executes, the following variables will be available for use in subsequent nodes:
+              </p>
+
+              {action === 'create_session' && (
+                <div className="space-y-8">
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{devinSessionId}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">The ID of the created session</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.sessionUrl}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Direct URL to view the session</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.status}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Current status of the session</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.data}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Complete API response object</p>
+                  </div>
+                </div>
+              )}
+
+              {action === 'send_message' && (
+                <div className="space-y-8">
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.messageId}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">The ID of the sent message</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.sessionId}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">The session ID the message was sent to</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.status}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Status of the message</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.data}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Complete API response object</p>
+                  </div>
+                </div>
+              )}
+
+              {action === 'get_session_details' && (
+                <div className="space-y-8">
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.sessionId}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">The session ID</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.sessionUrl}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Direct URL to view the session</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.status}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Current status of the session</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.prompt}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Original prompt of the session</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.messages}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Array of all messages in the session</p>
+                  </div>
+                  <div className="bg-accent-white p-10 rounded-6">
+                    <code className="text-body-small text-blue-900 font-mono">{'{{lastOutput.data}}'}</code>
+                    <p className="text-body-small text-black-alpha-48 mt-4">Complete API response object</p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
