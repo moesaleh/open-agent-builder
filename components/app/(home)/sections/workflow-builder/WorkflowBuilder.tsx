@@ -36,6 +36,7 @@ import {
   Server,
   MousePointer2,
 } from "lucide-react";
+import { DevinIcon } from "@/components/icons/DevinIcon";
 import NodePanel from "./NodePanel";
 import MCPPanel from "./MCPPanel";
 import PreviewPanel from "./PreviewPanel";
@@ -126,7 +127,7 @@ const nodeCategories = [
     category: "Tools",
     nodes: [
       { type: "mcp", label: "MCP", color: "bg-[#FFEFA4] dark:bg-[#FFDD40]", icon: Plug },
-      { type: "devin", label: "Devin AI", color: "bg-[#A78BFA] dark:bg-[#8B5CF6]", icon: Bot },
+      { type: "devin", label: "Devin AI", color: "bg-[#A78BFA] dark:bg-[#8B5CF6]", icon: DevinIcon },
     ],
   },
   {
@@ -636,6 +637,7 @@ function WorkflowBuilderInner({ onBack, initialWorkflowId, initialTemplateId }: 
     const colorMap: Record<string, string> = {
       'agent': 'bg-blue-500',
       'mcp': 'bg-[#FFEFA4] dark:bg-[#FFDD40]',
+      'devin': 'bg-[#A78BFA] dark:bg-[#8B5CF6]',
       'firecrawl': 'bg-heat-100',
       'if-else': 'bg-[#FEE7C2] dark:bg-[#FFAE2B]',
       'while': 'bg-[#FEE7C2] dark:bg-[#FFAE2B]',
